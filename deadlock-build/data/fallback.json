@@ -1,0 +1,146 @@
+{
+  "_meta": {
+    "note": "OFFLINE SAMPLE ONLY. Shaped like assets.deadlock-api.com /v2/heroes and /v2/items responses so the app renders when the live API is unreachable. Numbers are illustrative approximations, not current patch values.",
+    "version": 1
+  },
+  "heroes": [
+    {
+      "id": 7,
+      "class_name": "hero_wraith",
+      "name": "Wraith",
+      "player_selectable": true,
+      "disabled": false,
+      "images": {},
+      "description": { "role": "Gun carry with spirit burst", "playstyle": "Fast-firing duelist who stacks cards and locks targets in place." },
+      "items": {
+        "signature1": "fb_wraith_card_trick",
+        "signature2": "fb_wraith_project_mind",
+        "signature3": "fb_wraith_full_auto",
+        "signature4": "fb_wraith_telekinesis"
+      },
+      "starting_stats": {
+        "max_health": { "value": 600 },
+        "base_health_regen": { "value": 2 },
+        "max_move_speed": { "value": 6.8 },
+        "sprint_speed": { "value": 1.5 },
+        "stamina": { "value": 3 },
+        "bullet_armor_damage_reduction": { "value": 0 },
+        "tech_armor_damage_reduction": { "value": 0 }
+      },
+      "weapon": { "bullet_damage": 6.6, "rounds_per_second": 11.1, "pellets": 1, "clip_size": 39, "reload_duration": 2.2 },
+      "standard_level_up_upgrades": {
+        "MODIFIER_VALUE_BASE_BULLET_DAMAGE_FROM_LEVEL": 0.12,
+        "MODIFIER_VALUE_BASE_HEALTH_FROM_LEVEL": 32,
+        "MODIFIER_VALUE_TECH_POWER": 1.1
+      }
+    },
+    {
+      "id": 1,
+      "class_name": "hero_inferno",
+      "name": "Infernus",
+      "player_selectable": true,
+      "disabled": false,
+      "images": {},
+      "description": { "role": "Damage-over-time spirit brawler" },
+      "items": {
+        "signature1": "fb_inf_catalyst",
+        "signature2": "fb_inf_flame_dash",
+        "signature3": "fb_inf_afterburn",
+        "signature4": "fb_inf_concussive"
+      },
+      "starting_stats": {
+        "max_health": { "value": 625 },
+        "base_health_regen": { "value": 2 },
+        "max_move_speed": { "value": 6.8 },
+        "sprint_speed": { "value": 1.5 },
+        "stamina": { "value": 3 }
+      },
+      "weapon": { "bullet_damage": 4.6, "rounds_per_second": 12.5, "pellets": 1, "clip_size": 34, "reload_duration": 2.5 },
+      "standard_level_up_upgrades": {
+        "MODIFIER_VALUE_BASE_BULLET_DAMAGE_FROM_LEVEL": 0.08,
+        "MODIFIER_VALUE_BASE_HEALTH_FROM_LEVEL": 34,
+        "MODIFIER_VALUE_TECH_POWER": 1.1
+      }
+    },
+    {
+      "id": 2,
+      "class_name": "hero_gigawatt",
+      "name": "Seven",
+      "player_selectable": true,
+      "disabled": false,
+      "images": {},
+      "description": { "role": "Spirit caster with lightning burst" },
+      "items": {
+        "signature1": "fb_sev_lightning_ball",
+        "signature2": "fb_sev_static_charge",
+        "signature3": "fb_sev_power_surge",
+        "signature4": "fb_sev_storm_cloud"
+      },
+      "starting_stats": {
+        "max_health": { "value": 600 },
+        "base_health_regen": { "value": 2 },
+        "max_move_speed": { "value": 6.8 },
+        "sprint_speed": { "value": 1.5 },
+        "stamina": { "value": 3 }
+      },
+      "weapon": { "bullet_damage": 4.2, "rounds_per_second": 10, "pellets": 1, "clip_size": 28, "reload_duration": 2.4 },
+      "standard_level_up_upgrades": {
+        "MODIFIER_VALUE_BASE_BULLET_DAMAGE_FROM_LEVEL": 0.07,
+        "MODIFIER_VALUE_BASE_HEALTH_FROM_LEVEL": 30,
+        "MODIFIER_VALUE_TECH_POWER": 1.2
+      }
+    }
+  ],
+  "items": [
+    { "class_name": "fb_wraith_card_trick", "type": "ability", "name": "Card Trick", "properties": { "Damage": { "value": 60, "scale_function": { "specific_stat_scale_type": "ETechPower", "stat_scale": 0.7 } }, "AbilityCooldown": { "value": 1 } }, "upgrades": [ { "property_upgrades": [ { "name": "Damage", "bonus": 10 } ] }, { "property_upgrades": [ { "name": "AbilityCooldown", "bonus": -0.3 } ] }, { "property_upgrades": [ { "name": "Damage", "bonus": 35 } ] } ] },
+    { "class_name": "fb_wraith_project_mind", "type": "ability", "name": "Project Mind", "properties": { "AbilityCooldown": { "value": 30 } }, "upgrades": [ { "property_upgrades": [ { "name": "AbilityCooldown", "bonus": -10 } ] }, { "property_upgrades": [] }, { "property_upgrades": [] } ] },
+    { "class_name": "fb_wraith_full_auto", "type": "ability", "name": "Full Auto", "properties": { "Damage": { "value": 0, "scale_function": { "specific_stat_scale_type": "ETechPower", "stat_scale": 0.02 } }, "AbilityCooldown": { "value": 40 } }, "upgrades": [ { "property_upgrades": [ { "name": "AbilityCooldown", "bonus": -12 } ] }, { "property_upgrades": [ { "name": "Damage", "bonus": 2 } ] }, { "property_upgrades": [ { "name": "Damage", "bonus": 4 } ] } ] },
+    { "class_name": "fb_wraith_telekinesis", "type": "ability", "name": "Telekinesis", "ability_type": "ultimate", "properties": { "Damage": { "value": 200, "scale_function": { "specific_stat_scale_type": "ETechPower", "stat_scale": 1.6 } }, "AbilityCooldown": { "value": 115 } }, "upgrades": [ { "property_upgrades": [ { "name": "AbilityCooldown", "bonus": -30 } ] }, { "property_upgrades": [ { "name": "Damage", "bonus": 100 } ] }, { "property_upgrades": [ { "name": "Damage", "bonus": 100 } ] } ] },
+
+    { "class_name": "fb_inf_catalyst", "type": "ability", "name": "Catalyst", "properties": { "Damage": { "value": 0, "scale_function": { "specific_stat_scale_type": "ETechPower", "stat_scale": 0 } } }, "upgrades": [ { "property_upgrades": [] }, { "property_upgrades": [] }, { "property_upgrades": [] } ] },
+    { "class_name": "fb_inf_flame_dash", "type": "ability", "name": "Flame Dash", "properties": { "Damage": { "value": 30, "scale_function": { "specific_stat_scale_type": "ETechPower", "stat_scale": 0.5 } } }, "upgrades": [ { "property_upgrades": [ { "name": "Damage", "bonus": 15 } ] }, { "property_upgrades": [] }, { "property_upgrades": [ { "name": "Damage", "bonus": 30 } ] } ] },
+    { "class_name": "fb_inf_afterburn", "type": "ability", "name": "Afterburn", "properties": { "Damage": { "value": 10, "scale_function": { "specific_stat_scale_type": "ETechPower", "stat_scale": 0.2 } } }, "upgrades": [ { "property_upgrades": [ { "name": "Damage", "bonus": 5 } ] }, { "property_upgrades": [] }, { "property_upgrades": [ { "name": "Damage", "bonus": 10 } ] } ] },
+    { "class_name": "fb_inf_concussive", "type": "ability", "name": "Concussive Combustion", "ability_type": "ultimate", "properties": { "Damage": { "value": 200, "scale_function": { "specific_stat_scale_type": "ETechPower", "stat_scale": 2.1 } } }, "upgrades": [ { "property_upgrades": [] }, { "property_upgrades": [ { "name": "Damage", "bonus": 100 } ] }, { "property_upgrades": [] } ] },
+
+    { "class_name": "fb_sev_lightning_ball", "type": "ability", "name": "Lightning Ball", "properties": { "Damage": { "value": 85, "scale_function": { "specific_stat_scale_type": "ETechPower", "stat_scale": 1.1 } } }, "upgrades": [ { "property_upgrades": [] }, { "property_upgrades": [ { "name": "Damage", "bonus": 45 } ] }, { "property_upgrades": [] } ] },
+    { "class_name": "fb_sev_static_charge", "type": "ability", "name": "Static Charge", "properties": { "Damage": { "value": 60, "scale_function": { "specific_stat_scale_type": "ETechPower", "stat_scale": 0.9 } } }, "upgrades": [ { "property_upgrades": [] }, { "property_upgrades": [] }, { "property_upgrades": [ { "name": "Damage", "bonus": 40 } ] } ] },
+    { "class_name": "fb_sev_power_surge", "type": "ability", "name": "Power Surge", "properties": { "Damage": { "value": 12, "scale_function": { "specific_stat_scale_type": "ETechPower", "stat_scale": 0.15 } } }, "upgrades": [ { "property_upgrades": [ { "name": "Damage", "bonus": 6 } ] }, { "property_upgrades": [] }, { "property_upgrades": [ { "name": "Damage", "bonus": 10 } ] } ] },
+    { "class_name": "fb_sev_storm_cloud", "type": "ability", "name": "Storm Cloud", "ability_type": "ultimate", "properties": { "Damage": { "value": 30, "scale_function": { "specific_stat_scale_type": "ETechPower", "stat_scale": 0.3 } } }, "upgrades": [ { "property_upgrades": [] }, { "property_upgrades": [ { "name": "Damage", "bonus": 15 } ] }, { "property_upgrades": [] } ] },
+
+    { "class_name": "fb_basic_magazine", "type": "upgrade", "name": "Basic Magazine", "item_slot_type": "weapon", "item_tier": 1, "cost": 800, "shopable": true, "properties": { "BonusClipSizePercent": { "value": 26 }, "BonusWeaponPower": { "value": 6 } } },
+    { "class_name": "fb_close_quarters", "type": "upgrade", "name": "Close Quarters", "item_slot_type": "weapon", "item_tier": 1, "cost": 800, "shopable": true, "properties": { "BonusWeaponPower": { "value": 20, "conditional": true } } },
+    { "class_name": "fb_headshot_booster", "type": "upgrade", "name": "Headshot Booster", "item_slot_type": "weapon", "item_tier": 1, "cost": 800, "shopable": true, "properties": { "BonusFireRate": { "value": 4 } } },
+    { "class_name": "fb_rapid_rounds", "type": "upgrade", "name": "Rapid Rounds", "item_slot_type": "weapon", "item_tier": 1, "cost": 800, "shopable": true, "properties": { "BonusFireRate": { "value": 9 } } },
+    { "class_name": "fb_monster_rounds", "type": "upgrade", "name": "Monster Rounds", "item_slot_type": "weapon", "item_tier": 1, "cost": 800, "shopable": true, "properties": { "BonusHealth": { "value": 30 } } },
+    { "class_name": "fb_active_reload", "type": "upgrade", "name": "Active Reload", "item_slot_type": "weapon", "item_tier": 2, "cost": 1600, "shopable": true, "properties": { "BonusFireRate": { "value": 20, "conditional": true } } },
+    { "class_name": "fb_kinetic_dash", "type": "upgrade", "name": "Kinetic Dash", "item_slot_type": "weapon", "item_tier": 2, "cost": 1600, "shopable": true, "properties": { "BonusFireRate": { "value": 20, "conditional": true } } },
+    { "class_name": "fb_swift_striker", "type": "upgrade", "name": "Swift Striker", "item_slot_type": "weapon", "item_tier": 2, "cost": 1600, "shopable": true, "properties": { "BonusFireRate": { "value": 22 }, "BonusHealth": { "value": -60 } } },
+    { "class_name": "fb_titanic_magazine", "type": "upgrade", "name": "Titanic Magazine", "item_slot_type": "weapon", "item_tier": 3, "cost": 3200, "shopable": true, "component_items": ["fb_basic_magazine"], "properties": { "BonusClipSizePercent": { "value": 100 }, "BonusWeaponPower": { "value": 14 } } },
+    { "class_name": "fb_burst_fire", "type": "upgrade", "name": "Burst Fire", "item_slot_type": "weapon", "item_tier": 3, "cost": 3200, "shopable": true, "properties": { "BonusFireRate": { "value": 12 }, "BonusMoveSpeed": { "value": 0.75 } } },
+    { "class_name": "fb_toxic_bullets", "type": "upgrade", "name": "Toxic Bullets", "item_slot_type": "weapon", "item_tier": 3, "cost": 3200, "shopable": true, "properties": { "BonusFireRate": { "value": 8 } } },
+    { "class_name": "fb_lucky_shot", "type": "upgrade", "name": "Lucky Shot", "item_slot_type": "weapon", "item_tier": 4, "cost": 6400, "shopable": true, "properties": { "BonusWeaponPower": { "value": 30, "conditional": true } } },
+    { "class_name": "fb_shadow_weave", "type": "upgrade", "name": "Shadow Weave", "item_slot_type": "spirit", "item_tier": 4, "cost": 6400, "shopable": true, "properties": { "BonusSpiritPower": { "value": 30 }, "BonusFireRate": { "value": 30, "conditional": true } } },
+
+    { "class_name": "fb_extra_health", "type": "upgrade", "name": "Extra Health", "item_slot_type": "vitality", "item_tier": 1, "cost": 800, "shopable": true, "properties": { "BonusHealth": { "value": 160 } } },
+    { "class_name": "fb_extra_regen", "type": "upgrade", "name": "Extra Regen", "item_slot_type": "vitality", "item_tier": 1, "cost": 800, "shopable": true, "properties": { "BonusHealthRegen": { "value": 3 } } },
+    { "class_name": "fb_extra_stamina", "type": "upgrade", "name": "Extra Stamina", "item_slot_type": "vitality", "item_tier": 1, "cost": 800, "shopable": true, "properties": { "BonusStamina": { "value": 1 } } },
+    { "class_name": "fb_sprint_boots", "type": "upgrade", "name": "Sprint Boots", "item_slot_type": "vitality", "item_tier": 1, "cost": 800, "shopable": true, "properties": { "BonusSprintSpeed": { "value": 2 } } },
+    { "class_name": "fb_enduring_speed", "type": "upgrade", "name": "Enduring Speed", "item_slot_type": "vitality", "item_tier": 2, "cost": 1600, "shopable": true, "properties": { "BonusMoveSpeed": { "value": 1 } } },
+    { "class_name": "fb_bullet_resilience", "type": "upgrade", "name": "Bullet Resilience", "item_slot_type": "vitality", "item_tier": 2, "cost": 1600, "shopable": true, "properties": { "BulletResist": { "value": 25 } } },
+    { "class_name": "fb_spirit_shielding", "type": "upgrade", "name": "Spirit Shielding", "item_slot_type": "vitality", "item_tier": 2, "cost": 1600, "shopable": true, "properties": { "TechResist": { "value": 25 } } },
+    { "class_name": "fb_fortitude", "type": "upgrade", "name": "Fortitude", "item_slot_type": "vitality", "item_tier": 3, "cost": 3200, "shopable": true, "component_items": ["fb_extra_health"], "properties": { "BonusHealth": { "value": 300 }, "BonusMoveSpeed": { "value": 1, "conditional": true } } },
+    { "class_name": "fb_superior_stamina", "type": "upgrade", "name": "Superior Stamina", "item_slot_type": "vitality", "item_tier": 3, "cost": 3200, "shopable": true, "component_items": ["fb_extra_stamina"], "properties": { "BonusStamina": { "value": 2 } } },
+    { "class_name": "fb_leech", "type": "upgrade", "name": "Leech", "item_slot_type": "vitality", "item_tier": 4, "cost": 6400, "shopable": true, "properties": { "BonusHealth": { "value": 150 }, "BonusSpiritPower": { "value": 10 } } },
+
+    { "class_name": "fb_extra_spirit", "type": "upgrade", "name": "Extra Spirit", "item_slot_type": "spirit", "item_tier": 1, "cost": 800, "shopable": true, "properties": { "BonusSpiritPower": { "value": 10 } } },
+    { "class_name": "fb_mystic_burst", "type": "upgrade", "name": "Mystic Burst", "item_slot_type": "spirit", "item_tier": 1, "cost": 800, "shopable": true, "properties": { "BonusSpiritPower": { "value": 4 }, "BonusAbilityDamage": { "value": 65, "conditional": true } } },
+    { "class_name": "fb_extra_charge", "type": "upgrade", "name": "Extra Charge", "item_slot_type": "spirit", "item_tier": 1, "cost": 800, "shopable": true, "properties": { "BonusSpiritPower": { "value": 4 } } },
+    { "class_name": "fb_infuser", "type": "upgrade", "name": "Infuser", "item_slot_type": "spirit", "item_tier": 1, "cost": 800, "shopable": true, "properties": { "BonusSpiritPower": { "value": 18, "conditional": true } } },
+    { "class_name": "fb_mystic_reach", "type": "upgrade", "name": "Mystic Reach", "item_slot_type": "spirit", "item_tier": 2, "cost": 1600, "shopable": true, "properties": { "BonusSpiritPower": { "value": 6 } } },
+    { "class_name": "fb_improved_spirit", "type": "upgrade", "name": "Improved Spirit", "item_slot_type": "spirit", "item_tier": 2, "cost": 1600, "shopable": true, "component_items": ["fb_extra_spirit"], "properties": { "BonusSpiritPower": { "value": 22 }, "BonusMoveSpeed": { "value": 0.5 } } },
+    { "class_name": "fb_quicksilver", "type": "upgrade", "name": "Quicksilver Reload", "item_slot_type": "spirit", "item_tier": 2, "cost": 1600, "shopable": true, "properties": { "BonusSpiritPower": { "value": 6 } } },
+    { "class_name": "fb_surge_of_power", "type": "upgrade", "name": "Surge of Power", "item_slot_type": "spirit", "item_tier": 3, "cost": 3200, "shopable": true, "component_items": ["fb_improved_spirit"], "properties": { "BonusSpiritPower": { "value": 28 }, "BonusFireRate": { "value": 10 } } },
+    { "class_name": "fb_mystic_vuln", "type": "upgrade", "name": "Mystic Vulnerability", "item_slot_type": "spirit", "item_tier": 3, "cost": 3200, "shopable": true, "properties": { "BonusSpiritPower": { "value": 8 } } },
+    { "class_name": "fb_boundless_spirit", "type": "upgrade", "name": "Boundless Spirit", "item_slot_type": "spirit", "item_tier": 4, "cost": 6400, "shopable": true, "properties": { "BonusSpiritPower": { "value": 44 }, "BonusHealth": { "value": 150 } } }
+  ]
+}

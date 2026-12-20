@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Deadlock Build Planner</title>
+  <meta name="description" content="Plan Deadlock items and ability upgrades, compare hero stats, and see your soul cost before you buy.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='4' y='10' width='16' height='11' rx='2' fill='%23c8df52'/%3E%3Cpath d='M8 10V7a4 4 0 0 1 8 0v3' fill='none' stroke='%23c8df52' stroke-width='2.4'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="topnav">
+    <div class="wrap topnav-inner">
+      <a class="brand" href="#/planner" aria-label="Deadlock Build home">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2" fill="currentColor"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>
+        <span>DEADLOCK BUILD</span>
+      </a>
+      <nav class="navlinks" aria-label="Main">
+        <a href="#/planner" data-nav="planner">Build planner</a>
+        <a href="#/heroes" data-nav="heroes">Heroes</a>
+        <a href="#/builds" data-nav="builds">My builds</a>
+      </nav>
+      <div class="status" id="status" title="Data source">
+        <span class="status-dot"></span><span class="status-text">Loading data…</span>
+        <button class="btn-ghost btn-xs" id="refreshData" type="button" title="Clear cache and re-fetch from the Deadlock API">Refresh</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap" id="banners" aria-live="polite"></div>
+
+  <main class="wrap">
+    <!-- ================= PLANNER ================= -->
+    <section id="view-planner" class="view" hidden>
+      <div class="page-head">
+        <div>
+          <h1>Deadlock Build Planner<span class="accent">.</span></h1>
+          <p class="subtitle">Plan items and ability upgrades, compare hero stats, and see your soul cost before you buy.</p>
+        </div>
+        <button class="btn" id="newBuild" type="button">+ New build</button>
+      </div>
+
+      <div class="layout">
+        <div class="main-col">
+
+          <!-- 1. Ability damage by boon level -->
+          <section class="card" id="chartCard">
+            <div class="card-head">
+              <div>
+                <h2>Ability damage by boon level</h2>
+                <p class="card-sub">Projected damage per cast for <span id="chartHero">—</span>, using your item build.</p>
+              </div>
+            </div>
+            <div class="chart-controls">
+              <div class="chip-row" id="chartToggles" role="group" aria-label="Show abilities"></div>
+              <div class="control-row">
+                <label class="field-inline">Ranks
+                  <select id="chartMode">
+                    <option value="order">Ability order progression</option>
+                    <option value="base">Base (unlocked, no upgrades)</option>
+                    <option value="max">Max (all upgrades)</option>
+                  </select>
+                </label>
+                <label class="field-inline">Items
+                  <select id="chartStage">
+                    <option value="early">Early game</option>
+                    <option value="mid">Mid game</option>
+                    <option value="late">Late game</option>
+                    <option value="all" selected>All equipped</option>
+                  </select>
+                </label>
+              </div>
+            </div>
+            <div class="chart-host" id="chartHost"><div class="chart-tooltip" id="chartTooltip" hidden></div><div id="chartSvg"></div></div>
+            <p class="disclaimer" id="chartDisclaimer"></p>
+          </section>
+
+          <!-- 2. Hero & build banner -->
+          <section class="card hero-banner" id="heroBanner">
+            <div class="hero-bg" id="heroBg"></div>
+            <div class="hero-content">
+              <label class="label" for="heroSelect">Hero</label>
+              <select id="heroSelect" class="hero-select"></select>
+              <input id="buildTitle" class="build-title" type="text" maxlength="80" value="Untitled build" aria-label="Build title">
+              <input id="buildArchetype" class="build-archetype" type="text" maxlength="120" placeholder="Archetype, e.g. Spirit burst · lane bully" aria-label="Build archetype">
+              <div class="btn-row">
+                <button class="btn-outline" id="saveBuild" type="button">Save build</button>
+                <button class="btn" id="shareBuild" type="button">Share build</button>
+              </div>
+            </div>
+          </section>
+
+          <!-- 3. Item build -->
+          <section class="card" id="itemsCard">
+            <div class="card-head">
+              <div><h2>Item build</h2><p class="card-sub">Drag to reorder or move between stages. Components are credited when you upgrade.</p></div>
+              <div class="readout"><span class="label">Est. total souls</span><span class="mono big" id="totalSouls">0</span></div>
+            </div>
+            <div class="stages" id="stages"></div>
+          </section>
+
+          <!-- 4. Ability order -->
+          <section class="card" id="abilityCard">
+            <div class="card-head">
+              <div><h2>Ability order</h2><p class="card-sub">Click an ability to unlock it, click again to rank it up. Unlocks use unlock tokens; ranks cost 1 / 2 / 5 ability points.</p></div>
+              <div class="btn-row">
+                <button class="btn-ghost" id="undoAbility" type="button">Undo last</button>
+                <button class="btn-ghost" id="clearAbility" type="button">Clear</button>
+              </div>
+            </div>
+            <div class="ability-grid" id="abilityGrid"></div>
+            <ol class="sequence" id="sequence" aria-label="Ability upgrade sequence"></ol>
+          </section>
+
+          <!-- 5. Build stats -->
+          <section class="card" id="statsCard">
+            <div class="card-head">
+              <div><h2>Build stats</h2><p class="card-sub" id="levelSummary">—</p></div>
+              <div class="control-row">
+                <label class="field-inline">Items through
+                  <select id="itemsThrough">
+                    <option value="early">Early game</option>
+                    <option value="mid">Mid game</option>
+                    <option value="late" selected>Late game</option>
+                  </select>
+                </label>
+                <label class="field-inline">Souls earned
+                  <input id="soulsEarned" type="number" min="0" max="200000" step="100" value="15000" class="mono">
+                </label>
+              </div>
+            </div>
+            <div class="metrics" id="metrics"></div>
+          </section>
+
+          <!-- 6. Build economy -->
+          <section class="card" id="economyCard">
+            <div class="card-head"><div><h2>Build economy</h2><p class="card-sub">Spending in a category unlocks its investment bonus.</p></div></div>
+            <div class="econ-strip" id="econStrip"></div>
+            <div class="econ-bars" id="econBars"></div>
+          </section>
+
+          <!-- 7. Stat comparison -->
+          <section class="card" id="compareCard">
+            <div class="card-head"><div><h2>Stat comparison</h2><p class="card-sub">Same hero and boons, with and without your items.</p></div></div>
+            <div id="compare"></div>
+            <p class="footnote">Base = hero starting stats plus boon growth at your current level. With build = items through the selected stage plus investment bonuses. Conditional effects (procs, actives, ranges) are listed, not added.</p>
+          </section>
+
+          <!-- 8. Notes -->
+          <section class="card">
+            <div class="card-head"><div><h2>Build notes</h2></div></div>
+            <textarea id="buildNotes" class="notes" rows="5" placeholder="Matchups, power spikes, or when to change the plan..."></textarea>
+          </section>
+
+          <!-- 9. Guide -->
+          <section class="card guide">
+            <h2>How to plan a Deadlock build</h2>
+            <div class="guide-grid">
+              <div><span class="guide-num mono">01</span><h3>Pick a hero</h3><p>Choose a hero to load their abilities, base stats and boon growth from the live game data.</p></div>
+              <div><span class="guide-num mono">02</span><h3>Plan your item order</h3><p>Add items to early, mid and late game. Upgrades credit their components, so the soul total stays honest.</p></div>
+              <div><span class="guide-num mono">03</span><h3>Check your power spikes</h3><p>Set souls earned and watch the damage curve, stats and investment bars move as each item lands.</p></div>
+            </div>
+          </section>
+        </div>
+
+        <!-- 10. Sidebar: item catalog -->
+        <aside class="side-col">
+          <section class="card catalog" id="catalog">
+            <div class="card-head tight">
+              <h2>Item catalog</h2><span class="mono muted" id="catalogCount">0 items</span>
+            </div>
+            <input id="catalogSearch" class="search" type="search" placeholder="Search items" aria-label="Search items">
+            <div class="tabs" id="catalogTabs" role="tablist">
+              <button role="tab" data-cat="all" class="active">All</button>
+              <button role="tab" data-cat="weapon">Weapon</button>
+              <button role="tab" data-cat="vitality">Vitality</button>
+              <button role="tab" data-cat="spirit">Spirit</button>
+            </div>
+            <div class="control-row">
+              <label class="field-inline grow">Add to
+                <select id="addTo"><option value="early">Early game</option><option value="mid">Mid game</option><option value="late">Late game</option></select>
+              </label>
+              <label class="field-inline grow">Tier
+                <select id="tierFilter"><option value="all">All tiers</option><option value="1">Tier 1</option><option value="2">Tier 2</option><option value="3">Tier 3</option><option value="4">Tier 4</option><option value="5">Tier 5+</option></select>
+              </label>
+            </div>
+            <ul class="catalog-list" id="catalogList"></ul>
+          </section>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ================= HEROES ================= -->
+    <section id="view-heroes" class="view" hidden>
+      <div class="page-head"><div><h1>Heroes<span class="accent">.</span></h1><p class="subtitle">Base stats from live game data. Pick one to start a build.</p></div></div>
+      <div class="hero-grid" id="heroGrid"></div>
+    </section>
+
+    <!-- ================= MY BUILDS ================= -->
+    <section id="view-builds" class="view" hidden>
+      <div class="page-head"><div><h1>My builds<span class="accent">.</span></h1><p class="subtitle">Saved in this browser only. Use Share build to move one to another device.</p></div></div>
+      <div class="builds-list" id="buildsList"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>Deadlock Build - An unofficial tool for Valve's Deadlock</span>
+      <a href="https://deadlock-api.com/" target="_blank" rel="noopener">Data from Deadlock API</a>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" hidden></div>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
