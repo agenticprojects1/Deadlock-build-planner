@@ -1,6 +1,6 @@
 # Deadlock Build Planner
 
-An unofficial static build planner for Valve's Deadlock. Plain HTML, CSS and vanilla JavaScript (ES modules). There is no build step and no bundler, and it deploys to GitHub Pages as-is.
+An unofficial static build planner for Valve's Deadlock. Plain HTML, CSS and vanilla JavaScript (ES modules). There is no build step and no bundler, and it deploys to GitHub Pages as-is. Obviously made with AI. I used Claude and Gemini.
 
 ## Files
 
